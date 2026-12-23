@@ -296,7 +296,8 @@ In [8]: plotille.hist_aggregated?
 Signature:
 plotille.hist_aggregated(
     counts: list[int],
-    bins: Sequence[float],
+    bins: Sequence[float] | None = None,
+    labels: Sequence[str] | None = None,
     width: int = 80,
     log_scale: bool = False,
     linesep: str = '\n',
@@ -310,9 +311,10 @@ Create histogram for aggregated data.
 
 Parameters:
     counts: List[int]         Counts for each bucket.
-    bins: List[float]         Limits for the bins for the provided counts: limits for
-                              bin `i` are `[bins[i], bins[i+1])`.
-                              Hence, `len(bins) == len(counts) + 1`.
+    bins: Sequence[float] | None Limits for the bins for the provided counts: limits for
+                                 bin `i` are `[bins[i], bins[i+1])`.
+                                 Hence, `len(bins) == len(counts) + 1`.
+    labels: Sequence[str] | None Labels for the bins; `len(labels) == len(counts)`.
     width: int                The number of characters for the width (columns).
     log_scale: bool           Scale the histogram with `log` function.
     linesep: str              The requested line separator. default: os.linesep
@@ -323,6 +325,15 @@ Parameters:
     meta: DataMetadata | None For conversion of datetime values.
 Returns:
     str: histogram over `X` from left to right.
+
+Provide exactly one of `bins` or `labels`. Use `labels` when each bucket already
+has a display name and numeric boundaries are unavailable:
+
+```python
+counts = [3, 1]
+labels = ["slow", "fast"]
+print(plotille.hist_aggregated(counts, labels=labels, width=12))
+```
 
 In [9]: counts = [1945, 0, 0, 0, 0, 0, 10555, 798, 0, 28351, 0]
 In [10]: bins = [float('-inf'), 10, 50, 100, 200, 300, 500, 800, 1000, 2000, 10000, float('+inf')]
